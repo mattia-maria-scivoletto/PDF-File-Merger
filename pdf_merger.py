@@ -27,7 +27,7 @@ for arg in sys.argv:
 # --help is used, print usage of pdf_merger script
 if isHelperOptionPresent == True:
     print_helper()
-    
+
 if isListOptionPresent == False or isOutputOptionPresent == False:
     print("Both --list and --output options are required and mandatory. Please try again.")
     exit()
@@ -87,4 +87,6 @@ for pdfFile in pdfFiles:
 
 merger.write(outputPdfFile)
 
-print(f'{outputPdfFile} created successfully')
+outputPdfFileAbsPath = os.path.abspath(outputPdfFile)
+
+print(f'{outputPdfFile} created successfully and you can find it at {outputPdfFileAbsPath}')
